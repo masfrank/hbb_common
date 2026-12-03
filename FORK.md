@@ -22,7 +22,7 @@ pointer:
 ```sh
 git fetch origin
 git checkout -b custom-<rustdesk-version> <new-upstream-sha>
-python3 /path/to/rustdesk/tools/apply-custom.py hbb   # rewrites the files above
+python3 tools/apply-custom.py        # rewrites the files above, safe to re-run
 git commit -am "custom: env-based servers and 312xx ports for rustdesk <version>"
 git push fork custom-<rustdesk-version>
 ```
