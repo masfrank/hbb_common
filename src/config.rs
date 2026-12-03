@@ -113,13 +113,14 @@ const CHARS: &[char] = &[
     'm', 'n', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
 ];
 
-pub const RENDEZVOUS_SERVERS: &[&str] = &["rs-ny.rustdesk.com"];
-pub const RS_PUB_KEY: &str = "OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=";
+// Custom server configuration, injected at build time from GitHub Actions secrets
+pub const RENDEZVOUS_SERVERS: &[&str] = &[env!("CUSTOM_RENDEZVOUS_SERVER")];
+pub const RS_PUB_KEY: &str = env!("CUSTOM_RS_PUB_KEY");
 
-pub const RENDEZVOUS_PORT: i32 = 21116;
-pub const RELAY_PORT: i32 = 21117;
-pub const WS_RENDEZVOUS_PORT: i32 = 21118;
-pub const WS_RELAY_PORT: i32 = 21119;
+pub const RENDEZVOUS_PORT: i32 = 31266;
+pub const RELAY_PORT: i32 = 31267;
+pub const WS_RENDEZVOUS_PORT: i32 = 31268;
+pub const WS_RELAY_PORT: i32 = 31269;
 
 #[inline]
 pub fn is_service_ipc_postfix(postfix: &str) -> bool {
