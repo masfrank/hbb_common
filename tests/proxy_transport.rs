@@ -60,7 +60,7 @@ async fn proxy_connection(bind: &str, tls_type: TlsType, fixed_local_port: bool)
             assert!(headers.len() < 4096);
             headers.push(stream.read_u8().await.unwrap());
         }
-        assert!(headers.starts_with(b"CONNECT relay.invalid:21117 HTTP/1.1\r\n"));
+        assert!(headers.starts_with(b"CONNECT relay.invalid:31267 HTTP/1.1\r\n"));
         stream
             .write_all(b"HTTP/1.1 200 Connection Established\r\n\r\n")
             .await
@@ -80,7 +80,7 @@ async fn proxy_connection(bind: &str, tls_type: TlsType, fixed_local_port: bool)
         peer
     });
     let proxy = Proxy::new(url, TIMEOUT).unwrap();
-    let framed = proxy.connect("relay.invalid:21117", local).await.unwrap();
+    let framed = proxy.connect("relay.invalid:31267", local).await.unwrap();
     let actual_local = framed.1;
     if let Some(local) = local {
         assert_eq!(actual_local, local);
@@ -140,7 +140,7 @@ async fn https_reconnects_for_tls_fallback() {
     });
     let proxy = Proxy::new(&url, TIMEOUT).unwrap();
     let error = proxy
-        .connect("relay.invalid:21117", None)
+        .connect("relay.invalid:31267", None)
         .await
         .err()
         .unwrap();

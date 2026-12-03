@@ -167,7 +167,7 @@ async fn proxy_round_trip(
                 "http://websocket-target.invalid"
             },
         );
-        socket_client::connect_tcp("websocket-target.invalid:21116", TIMEOUT)
+        socket_client::connect_tcp("websocket-target.invalid:31266", TIMEOUT)
             .await
             .unwrap()
     } else {
@@ -274,7 +274,7 @@ async fn tcp_proxy_round_trip() {
         let (stream, addr) = listener.accept().await.unwrap();
         let mut stream = DynTcpStream(Box::new(stream));
         let headers = read_headers(&mut stream).await;
-        assert!(headers.starts_with("CONNECT tcp-target.invalid:21116 HTTP/1.1\r\n"));
+        assert!(headers.starts_with("CONNECT tcp-target.invalid:31266 HTTP/1.1\r\n"));
         stream
             .write_all(b"HTTP/1.1 200 Connection Established\r\n\r\n")
             .await
@@ -284,7 +284,7 @@ async fn tcp_proxy_round_trip() {
         assert_eq!(message.as_ref(), PAYLOAD);
         stream.send_bytes(message.freeze()).await.unwrap();
     });
-    let stream = socket_client::connect_tcp_local("tcp-target.invalid:21116", None, TIMEOUT)
+    let stream = socket_client::connect_tcp_local("tcp-target.invalid:31266", None, TIMEOUT)
         .await
         .unwrap();
     exchange(stream).await;
@@ -300,7 +300,7 @@ async fn websocket_proxy_connections() {
     *APP_NAME.write().unwrap() = format!("RustDesk WebSocket Test {}", std::process::id());
     option(keys::OPTION_ALLOW_INSECURE_TLS_FALLBACK, "Y");
     for scheme in ["http", "https"] {
-        for url in ["ws://[::1]:21119", "wss://[::1]:21119"] {
+        for url in ["ws://[::1]:31269", "wss://[::1]:31269"] {
             proxy_round_trip(scheme, url, TlsType::Rustls, false, false).await;
         }
     }
