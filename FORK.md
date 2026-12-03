@@ -17,14 +17,22 @@ falling back to the public server.
 ## Rebasing onto a new upstream commit
 
 RustDesk pins this crate through the `libs/hbb_common` submodule. When rustdesk upstream bumps that
-pointer:
+pointer, rebase the customization onto the new commit instead of merging:
 
 ```sh
-git fetch origin
-git checkout -b custom-<rustdesk-version> <new-upstream-sha>
+# in a clone of this fork: origin = masfrank/hbb_common, upstream = rustdesk/hbb_common
+git fetch upstream
+NEW=<the commit rustdesk's new tag pins>
+git checkout -b custom-<rustdesk-version> "$NEW"
 python3 tools/apply-custom.py        # rewrites the files above, safe to re-run
 git commit -am "custom: env-based servers and 312xx ports for rustdesk <version>"
-git push fork custom-<rustdesk-version>
+git push origin custom-<rustdesk-version>
 ```
 
-Then point the submodule at the new commit in `masfrank/rustdesk`.
+Then point the `libs/hbb_common` submodule in `masfrank/rustdesk` at the new commit:
+
+```sh
+git -C libs/hbb_common fetch origin
+git -C libs/hbb_common checkout <new-commit>
+git add libs/hbb_common
+```
